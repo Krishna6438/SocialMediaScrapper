@@ -16,9 +16,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc, asc
 
-from database import init_db, get_db, SessionLocal, Post
-import nlp_engine
-import scraper
+try:
+    from database import init_db, get_db, SessionLocal, Post
+    import nlp_engine
+    import scraper
+except ImportError:
+    from .database import init_db, get_db, SessionLocal, Post
+    from . import nlp_engine
+    from . import scraper
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

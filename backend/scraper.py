@@ -3,8 +3,12 @@ import time
 import requests
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
-from database import Post, SessionLocal, init_db
-import nlp_engine
+try:
+    from database import Post, SessionLocal, init_db
+    import nlp_engine
+except ImportError:
+    from .database import Post, SessionLocal, init_db
+    from . import nlp_engine
 
 # Realistic simulated post pools
 SIMULATED_PROMPTS = [
